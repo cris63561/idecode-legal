@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Conexión con TikTok · Agente Redes Ide Code</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  #codigo{display:block;word-break:break-all;background:#EAF1FF;border-radius:12px;padding:16px;font-family:ui-monospace,Consolas,monospace;font-size:15px;margin:12px 0}
+  button{background:#008DFD;color:#fff;border:0;border-radius:999px;padding:12px 24px;font-size:16px;font-weight:700;cursor:pointer}
+  .error{color:#E5484D}
+</style>
+</head>
+<body>
+<h1>Conexión con TikTok</h1>
+<div id="ok" hidden>
+  <p>✅ TikTok devolvió el código de autorización. Cópialo y pégalo donde te lo pida el script <code>tiktok.py</code> en tu computador.</p>
+  <code id="codigo"></code>
+  <button id="copiar">Copiar código</button>
+  <p><small>El código sirve una sola vez y vence en pocos minutos. Esta página no guarda ni envía nada: solo lo muestra en tu pantalla.</small></p>
+</div>
+<div id="mal" hidden>
+  <p class="error">No llegó ningún código. <span id="detalle"></span></p>
+  <p>Vuelve a ejecutar <code>tiktok.py autorizar</code> e inténtalo otra vez.</p>
+</div>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get('code');
+  if (code) {
+    document.getElementById('ok').hidden = false;
+    document.getElementById('codigo').textContent = code + (q.get('state') ? '|' + q.get('state') : '');
+    document.getElementById('copiar').onclick = () => {
+      navigator.clipboard.writeText(document.getElementById('codigo').textContent);
+      document.getElementById('copiar').textContent = '¡Copiado!';
+    };
+    history.replaceState(null, '', location.pathname);
+  } else {
+    document.getElementById('mal').hidden = false;
+    document.getElementById('detalle').textContent = q.get('error_description') || q.get('error') || '';
+  }
+</script>
+</body>
+</html>
